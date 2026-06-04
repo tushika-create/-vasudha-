@@ -1,0 +1,230 @@
+<html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>VASUDHA - Guardian Step</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#0f172a,#1e1b4b,#0f172a);
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+}
+
+/* BROCHURE */
+.brochure{
+width:950px;
+display:grid;
+grid-template-columns:1fr 1fr 1fr;
+background:rgba(255,255,255,0.06);
+backdrop-filter:blur(12px);
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 0 40px rgba(0,0,0,0.5);
+}
+
+/* PANELS */
+.panel{
+padding:22px;
+border-right:1px solid rgba(255,255,255,0.1);
+}
+
+.panel:last-child{
+border:none;
+}
+
+/* TITLE */
+.logo{
+font-size:30px;
+font-weight:700;
+color:#7dd3fc;
+}
+
+.sub{
+font-size:12px;
+opacity:0.8;
+margin-bottom:10px;
+}
+
+/* HEADINGS */
+h2{
+color:#7dd3fc;
+font-size:18px;
+margin-top:15px;
+}
+
+/* TEAM */
+.team{
+font-size:13px;
+line-height:1.7;
+opacity:0.9;
+}
+
+/* BADGES */
+.badge{
+display:inline-block;
+padding:5px 10px;
+margin:4px;
+border-radius:20px;
+background:#7dd3fc;
+color:#0f172a;
+font-size:12px;
+}
+
+/* CARDS */
+.card{
+background:rgba(255,255,255,0.08);
+padding:10px;
+border-radius:12px;
+margin:8px 0;
+font-size:13px;
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.03);
+}
+
+/* INPUT */
+input{
+width:100%;
+padding:10px;
+border:none;
+border-radius:10px;
+margin-top:8px;
+outline:none;
+}
+
+/* BUTTON */
+button{
+width:100%;
+padding:10px;
+margin-top:8px;
+border:none;
+border-radius:10px;
+background:#7dd3fc;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.03);
+}
+
+/* RESULT */
+.result{
+margin-top:10px;
+font-size:13px;
+opacity:0.9;
+}
+
+/* SMALL */
+.small{
+font-size:12px;
+opacity:0.8;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="brochure">
+
+<!-- LEFT PANEL -->
+<div class="panel">
+
+<div class="logo">🌿 VASUDHA</div>
+<div class="sub">Guardian Step - Safety Guide</div>
+
+<h2>👨‍👩‍👧‍👦 Team</h2>
+<div class="team">
+Tushika Kashyap<br>
+Rishika Sharma<br>
+Tiara Katta<br>
+Nihira Sharma<br>
+Barkat Kaur
+</div>
+
+<h2>📞 Emergency</h2>
+<div class="badge">112 Main Helpline</div>
+<div class="badge">101 Fire</div>
+<div class="badge">100 Police</div>
+<div class="badge">108 Ambulance</div>
+
+</div>
+
+<!-- MIDDLE PANEL -->
+<div class="panel">
+
+<h2>🌪️ Natural Disasters</h2>
+
+<div class="card">🔥 Fire → Stay low, use stairs</div>
+<div class="card">🌎 Earthquake → Drop, Cover, Hold</div>
+<div class="card">🌊 Flood → Move to higher ground</div>
+<div class="card">🌪️ Cyclone → Stay indoors</div>
+<div class="card">💨 Tornado → Stay away from windows</div>
+
+<h2>❌ Myth Buster</h2>
+
+<div class="card">Doorways are safest → ❌ False</div>
+<div class="card">Earthquakes can be predicted → ❌ False</div>
+<div class="card">Run outside during quake → ❌ False</div>
+
+</div>
+
+<!-- RIGHT PANEL -->
+<div class="panel">
+
+<h2>🤖 Ask AI</h2>
+
+<p class="small">Try: fire / earthquake / flood / cyclone / tornado</p>
+
+<input id="q" placeholder="Ask question...">
+<button onclick="ask()">Ask</button>
+
+<div class="result" id="ans"></div>
+
+</div>
+
+</div>
+
+<script>
+
+function ask(){
+let q=document.getElementById("q").value.toLowerCase();
+let ans="";
+
+if(q.includes("earthquake")){
+ans="Take cover under a table, stay away from glass, stay calm.";
+}
+else if(q.includes("fire")){
+ans="Crawl low, use stairs, never use lift.";
+}
+else if(q.includes("flood")){
+ans="Move to higher ground immediately.";
+}
+else if(q.includes("cyclone")){
+ans="Stay indoors and away from windows.";
+}
+else if(q.includes("tornado")){
+ans="immediately move to a basement, storm cellar, or an interior room (bathroom, closet) on the lowest floor, staying away from windows and doors.";
+else
+ans="Ask about fire, earthquake, flood, tornado or cyclone.";
+}
+
+document.getElementById("ans").innerHTML="🤖 "+ans;
+}
+
+</script>
+
+</body>
+</html>
