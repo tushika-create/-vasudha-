@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -12,16 +13,16 @@ font-family:'Poppins',sans-serif;
 background:linear-gradient(135deg,#0f172a,#1e1b4b,#0f172a);
 color:white;
 display:flex;
-justify-content:center;
+flex-direction:column;
 align-items:center;
-min-height:100vh;
 }
 
-/* BROCHURE */
+/* ================= BROCHURE ================= */
 .brochure{
-width:950px;
+width:1100px;
+margin-top:30px;
 display:grid;
-grid-template-columns:1fr 1fr 1fr;
+grid-template-columns:1fr 1fr 1fr 1fr;
 background:rgba(255,255,255,0.06);
 backdrop-filter:blur(12px);
 border-radius:20px;
@@ -29,198 +30,300 @@ overflow:hidden;
 box-shadow:0 0 40px rgba(0,0,0,0.5);
 }
 
-/* PANELS */
 .panel{
-padding:22px;
+padding:18px;
 border-right:1px solid rgba(255,255,255,0.1);
 }
 
-.panel:last-child{
-border:none;
-}
+.panel:last-child{border:none;}
 
-/* TITLE */
 .logo{
-font-size:30px;
+font-size:28px;
 font-weight:700;
 color:#7dd3fc;
 }
 
 .sub{
-font-size:12px;
+font-size:11px;
 opacity:0.8;
 margin-bottom:10px;
 }
 
-/* HEADINGS */
 h2{
 color:#7dd3fc;
-font-size:18px;
-margin-top:15px;
+font-size:16px;
+margin-top:12px;
 }
 
-/* TEAM */
-.team{
-font-size:13px;
-line-height:1.7;
-opacity:0.9;
-}
-
-/* BADGES */
-.badge{
-display:inline-block;
-padding:5px 10px;
-margin:4px;
-border-radius:20px;
-background:#7dd3fc;
-color:#0f172a;
+.card{
+background:rgba(255,255,255,0.08);
+padding:9px;
+border-radius:10px;
+margin:6px 0;
 font-size:12px;
 }
 
-/* CARDS */
-.card{
-background:rgba(255,255,255,0.08);
-padding:10px;
-border-radius:12px;
-margin:8px 0;
-font-size:13px;
-transition:0.3s;
+.solution{
+background:rgba(34,211,238,0.12);
+border-left:4px solid #22d3ee;
+padding:9px;
+border-radius:10px;
+margin:6px 0;
+font-size:12px;
 }
 
-.card:hover{
-transform:scale(1.03);
-}
-
-/* INPUT */
 input{
 width:100%;
-padding:10px;
+padding:9px;
 border:none;
 border-radius:10px;
-margin-top:8px;
-outline:none;
+margin-top:6px;
+font-size:12px;
 }
 
-/* BUTTON */
 button{
 width:100%;
-padding:10px;
-margin-top:8px;
+padding:9px;
+margin-top:6px;
 border:none;
 border-radius:10px;
 background:#7dd3fc;
 font-weight:bold;
 cursor:pointer;
-transition:0.3s;
+font-size:12px;
 }
 
-button:hover{
-transform:scale(1.03);
-}
+button:hover{transform:scale(1.03);}
 
-/* RESULT */
 .result{
+margin-top:8px;
+font-size:12px;
+opacity:0.9;
+}
+
+/* ================= VISUALIZATION ================= */
+.visual-zone{
+width:1100px;
+margin:40px 0;
+padding:20px;
+background:rgba(255,255,255,0.05);
+border-radius:20px;
+backdrop-filter:blur(10px);
+}
+
+.map{
+position:relative;
+height:400px;
+border-radius:15px;
+overflow:hidden;
+background:#0a1020;
+}
+
+/* GRID */
+.map::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background-image:
+linear-gradient(rgba(125,211,252,0.08) 1px,transparent 1px),
+linear-gradient(90deg,rgba(125,211,252,0.08) 1px,transparent 1px);
+background-size:40px 40px;
+}
+
+/* USER */
+.user{
+position:absolute;
+left:120px;
+top:180px;
+width:12px;
+height:12px;
+background:#7dd3fc;
+border-radius:50%;
+box-shadow:0 0 10px #7dd3fc;
+}
+
+/* HAZARD */
+.hazard{
+position:absolute;
+width:20px;
+height:20px;
+border-radius:50%;
+display:none;
+box-shadow:0 0 15px red;
+}
+
+/* SAFE PATH */
+svg{
+position:absolute;
+width:100%;
+height:100%;
+}
+
+/* STATUS */
+.statusBox{
 margin-top:10px;
 font-size:13px;
 opacity:0.9;
 }
 
-/* SMALL */
-.small{
-font-size:12px;
-opacity:0.8;
-}
 </style>
 </head>
 
 <body>
 
+<!-- ================= BROCHURE ================= -->
 <div class="brochure">
 
-<!-- LEFT PANEL -->
 <div class="panel">
-
 <div class="logo">🌿 VASUDHA</div>
-<div class="sub">Guardian Step - Safety Guide</div>
-
-<h2>👨‍👩‍👧‍👦 Team</h2>
-<div class="team">
-Tushika Kashyap<br>
-Rishika Sharma<br>
-Tiara Katta<br>
-Nihira Sharma<br>
-Barkat Kaur
-</div>
+<div class="sub">Guardian Step System</div>
 
 <h2>📞 Emergency</h2>
-<div class="badge">112 Main Helpline</div>
-<div class="badge">101 Fire</div>
-<div class="badge">100 Police</div>
-<div class="badge">108 Ambulance</div>
-
+<div class="card">112 Emergency</div>
+<div class="card">101 Fire</div>
+<div class="card">100 Police</div>
+<div class="card">108 Ambulance</div>
 </div>
 
-<!-- MIDDLE PANEL -->
 <div class="panel">
+<h2>💡 Problem</h2>
+<div class="card">People panic during disasters and lose direction.</div>
 
-<h2>🌪️ Natural Disasters</h2>
-
-<div class="card">🔥 Fire → Stay low, use stairs</div>
-<div class="card">🌎 Earthquake → Drop, Cover, Hold</div>
-<div class="card">🌊 Flood → Move to higher ground</div>
-<div class="card">🌪️ Cyclone → Stay indoors</div>
-<div class="card">💨 Tornado → Stay away from windows</div>
-
-<h2>❌ Myth Buster</h2>
-
-<div class="card">Doorways are safest → ❌ False</div>
-<div class="card">Earthquakes can be predicted → ❌ False</div>
-<div class="card">Run outside during quake → ❌ False</div>
-
+<h2>🛡️ Solution</h2>
+<div class="solution">Sensors detect danger</div>
+<div class="solution">Alarm activates instantly</div>
+<div class="solution">Safe route guidance</div>
 </div>
 
-<!-- RIGHT PANEL -->
 <div class="panel">
+<h2>🎯 Working</h2>
+<div class="card">Detect → Alert → Route → Evacuate</div>
 
-<h2>🤖 Ask AI</h2>
+<h2>📡 Live System</h2>
+<div id="statusBox" class="card">
+🟢 SYSTEM ONLINE
+</div>
 
-<p class="small">Try: fire / earthquake / flood / cyclone / tornado</p>
+<button onclick="simulateEmergency()">🚨 Simulate Disaster</button>
+</div>
 
-<input id="q" placeholder="Ask question...">
+<div class="panel">
+<h2>🤖 AI</h2>
+<input id="q" placeholder="Ask disaster...">
 <button onclick="ask()">Ask</button>
-
 <div class="result" id="ans"></div>
+</div>
 
 </div>
+
+<!-- ================= VISUALIZATION ZONE ================= -->
+<div class="visual-zone">
+
+<h2 style="text-align:center;color:#7dd3fc;">
+🌐 LIVE DISASTER SIMULATION
+</h2>
+
+<div class="map">
+
+<!-- ROOMS -->
+<div style="position:absolute;left:60px;top:60px;width:180px;height:120px;
+background:rgba(255,255,255,0.05);border:1px solid #334155;"></div>
+
+<div style="position:absolute;left:260px;top:60px;width:200px;height:120px;
+background:rgba(255,255,255,0.05);border:1px solid #334155;"></div>
+
+<div style="position:absolute;left:60px;top:220px;width:180px;height:120px;
+background:rgba(255,255,255,0.05);border:1px solid #334155;"></div>
+
+<div style="position:absolute;left:260px;top:220px;width:200px;height:120px;
+background:rgba(255,255,255,0.05);border:1px solid #334155;"></div>
+
+<!-- CORRIDORS -->
+<div style="position:absolute;left:240px;top:60px;width:20px;height:280px;
+background:rgba(125,211,252,0.08);"></div>
+
+<div style="position:absolute;left:60px;top:190px;width:400px;height:20px;
+background:rgba(125,211,252,0.08);"></div>
+
+<!-- USER -->
+<div class="user"></div>
+
+<!-- HAZARD -->
+<div id="hazard" class="hazard"></div>
+
+<!-- SAFE PATH -->
+<svg>
+<path id="path"
+d="M120 180 L240 180 L400 300"
+stroke="#22d3ee"
+stroke-width="4"
+fill="none"
+stroke-dasharray="8"
+style="display:none;">
+</path>
+</svg>
+
+</div>
+
+<button onclick="randomDisaster()">🎲 Random Disaster</button>
+
+<div id="status" class="statusBox">System Idle...</div>
 
 </div>
 
 <script>
+
+/* AI */
 function ask(){
-let q = document.getElementById("q").value.toLowerCase().trim();
-let ans = "";
+const q=document.getElementById("q").value.toLowerCase();
+let ans=document.getElementById("ans");
 
-if(q.includes("earthquake")){
-ans = "Take cover under a table, stay away from glass, stay calm.";
-}
-else if(q.includes("fire")){
-ans = "Crawl low, use stairs, never use lift.";
-}
-else if(q.includes("flood")){
-ans = "Move to higher ground immediately.";
-}
-else if(q.includes("cyclone")){
-ans = "Stay indoors and away from windows.";
-}
-else if(q.includes("tornado")){
-ans = "Immediately move to a basement, storm cellar, or an interior room (bathroom or closet) on the lowest floor, away from windows and doors.";
-}
-else{
-ans = "Ask about fire, earthquake, flood, tornado or cyclone.";
+if(q.includes("fire")) ans.innerHTML="🔥 Use stairs, stay low";
+else if(q.includes("earthquake")) ans.innerHTML="🌎 Drop, Cover, Hold";
+else if(q.includes("gas")) ans.innerHTML="⛽ Evacuate immediately";
+else ans.innerHTML="Ask about fire, earthquake, gas, flood";
 }
 
-document.getElementById("ans").innerHTML = "🤖 " + ans;
+/* EMERGENCY SIM */
+function simulateEmergency(){
+document.getElementById("statusBox").innerHTML=
+"🔴 FIRE DETECTED<br>Activating evacuation system";
 }
+
+/* RANDOM DISASTER */
+function randomDisaster(){
+
+let hazards=[
+{type:"fire",color:"red"},
+{type:"earthquake",color:"orange"},
+{type:"gas",color:"yellow"},
+{type:"flood",color:"blue"},
+{type:"tsunami",color:"purple"}
+];
+
+let d=hazards[Math.floor(Math.random()*hazards.length)];
+
+let hazard=document.getElementById("hazard");
+let path=document.getElementById("path");
+let status=document.getElementById("status");
+
+hazard.style.display="block";
+path.style.display="block";
+hazard.style.background=d.color;
+
+/* move hazard */
+let x=200+Math.random()*200;
+let y=100+Math.random()*200;
+hazard.style.left=x+"px";
+hazard.style.top=y+"px";
+
+/* update path */
+path.setAttribute("d","M120 180 L260 240 L500 320");
+
+status.innerHTML="⚠️ "+d.type.toUpperCase()+" DETECTED → Safe path generated";
+}
+
 </script>
 
 </body>
