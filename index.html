@@ -1,4 +1,3 @@
-<html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -131,7 +130,6 @@ opacity:0.9;
 font-size:12px;
 opacity:0.8;
 }
-
 </style>
 </head>
 
@@ -198,32 +196,31 @@ Barkat Kaur
 </div>
 
 <script>
-
 function ask(){
-let q=document.getElementById("q").value.toLowerCase();
-let ans="";
+let q = document.getElementById("q").value.toLowerCase().trim();
+let ans = "";
 
 if(q.includes("earthquake")){
-ans="Take cover under a table, stay away from glass, stay calm.";
+ans = "Take cover under a table, stay away from glass, stay calm.";
 }
 else if(q.includes("fire")){
-ans="Crawl low, use stairs, never use lift.";
+ans = "Crawl low, use stairs, never use lift.";
 }
 else if(q.includes("flood")){
-ans="Move to higher ground immediately.";
+ans = "Move to higher ground immediately.";
 }
 else if(q.includes("cyclone")){
-ans="Stay indoors and away from windows.";
+ans = "Stay indoors and away from windows.";
 }
 else if(q.includes("tornado")){
-ans="immediately move to a basement, storm cellar, or an interior room (bathroom, closet) on the lowest floor, staying away from windows and doors.";
-else
-ans="Ask about fire, earthquake, flood, tornado or cyclone.";
+ans = "Immediately move to a basement, storm cellar, or an interior room (bathroom or closet) on the lowest floor, away from windows and doors.";
+}
+else{
+ans = "Ask about fire, earthquake, flood, tornado or cyclone.";
 }
 
-document.getElementById("ans").innerHTML="🤖 "+ans;
+document.getElementById("ans").innerHTML = "🤖 " + ans;
 }
-
 </script>
 
 </body>
